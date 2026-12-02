@@ -10,8 +10,8 @@
   "event.meatscape.bleeding": "The Bleeding",
   "block.meatscape.base_anchor": "Base Anchor",
   "block.meatscape.changed_stone": "Changed Stone",
-  "block.meatscape.dermal_film": "Dermal Film"
-  ,"block.meatscape.dermal_soil": "Dermal Soil",
+  "block.meatscape.dermal_film": "Dermal Film",
+  "block.meatscape.dermal_soil": "Dermal Soil",
   "block.meatscape.ossified_stone": "Ossified Stone",
   "block.meatscape.vascular_mat": "Vascular Mat",
   "block.meatscape.nutrient_mound": "Nutrient Mound",
@@ -72,5 +72,6 @@
   "advancement.meatscape.research.severance.title": "Severance Research",
   "advancement.meatscape.research.severance.description": "Study a Rift, cauterization, and White Sanctuary.",
   "advancement.meatscape.research.symbiosis.title": "Symbiosis Research",
-  "advancement.meatscape.research.symbiosis.description": "Study a Rift and operate biological industry."
+  "advancement.meatscape.research.symbiosis.description": "Study a Rift and operate biological industry.",
+  "itemGroup.meatscape.main": "Meatscape"
 }

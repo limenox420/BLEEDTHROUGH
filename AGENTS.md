@@ -31,6 +31,13 @@
 - Complete features as small vertical loops: code, data, assets, automated tests, client verification, and dedicated-server verification.
 - Do not batch-generate unverified blocks, entities, or content variants.
 
+### Blockbench asset pitfalls (from the Heart Pump build, 2026-12-02)
+
+- bbmodel UVs are in texture-pixel space (e.g. 0-64 on a 64x64 texture), but Java block model JSON UVs are normalized 0-16 regardless of texture size. Scale every UV by `16 / resolution` on export; raw pixel-space UVs bleed into neighboring sprites on the block atlas (symptom: random rails/amethyst textures on unrelated faces). See `scripts/export_heart_pump.py`.
+- Textures must be fully opaque across the whole canvas. Regions left at alpha=0 are invisible in the Blockbench editor but render see-through in-game. Lay an opaque base fill first, then draw swatches on top.
+- Open geometry with backface culling reads as "X-ray" in-game: gaps under a floating mesh let sight lines pass to sky or caves. Cage-style models need sealed floor and ceiling plates (leave holes only where intended, e.g. an aorta opening).
+- Blockbench viewport review cannot catch alpha or geometry leaks; the in-game check is mandatory. To diagnose face-to-texture mapping, temporarily apply a 16-color grid texture and verify each face samples the expected cell.
+
 ## Phase review scope
 
 - Before starting a Phase, reread this file and inspect Git/PR status.

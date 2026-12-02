@@ -27,6 +27,10 @@ public final class MeatscapeItems {
 
     private MeatscapeItems() { }
 
+    public static java.util.Collection<RegistryObject<Item>> getEntries() {
+        return ITEMS.getEntries();
+    }
+
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
     }

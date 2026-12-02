@@ -72,6 +72,8 @@ public final class MeatscapeBlocks {
     public static final RegistryObject<Block> ANCIENT_ANCHOR = BLOCKS.register("ancient_anchor", () -> new AncientAnchorBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(8.0F, 1200.0F).lightLevel(state -> 5)));
 
+    public static final java.util.Collection<RegistryObject<Item>> ITEM_ENTRIES = ITEMS.getEntries();
+
     private MeatscapeBlocks() { }
 
     public static void register(IEventBus bus) {

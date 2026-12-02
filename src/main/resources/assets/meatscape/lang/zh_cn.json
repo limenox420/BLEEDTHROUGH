@@ -10,8 +10,8 @@
   "event.meatscape.bleeding": "渗血之始",
   "block.meatscape.base_anchor": "基地锚点",
   "block.meatscape.changed_stone": "异化石",
-  "block.meatscape.dermal_film": "真皮覆膜"
-  ,"block.meatscape.dermal_soil": "真皮土",
+  "block.meatscape.dermal_film": "真皮覆膜",
+  "block.meatscape.dermal_soil": "真皮土",
   "block.meatscape.ossified_stone": "骨化石",
   "block.meatscape.vascular_mat": "血管垫",
   "block.meatscape.nutrient_mound": "营养丘",
@@ -72,5 +72,6 @@
   "advancement.meatscape.research.severance.title": "分离研究",
   "advancement.meatscape.research.severance.description": "研究裂隙、烧灼与白色圣域。",
   "advancement.meatscape.research.symbiosis.title": "共生研究",
-  "advancement.meatscape.research.symbiosis.description": "研究裂隙并操作生物工业。"
+  "advancement.meatscape.research.symbiosis.description": "研究裂隙并操作生物工业。",
+  "itemGroup.meatscape.main": "血肉视界"
 }
