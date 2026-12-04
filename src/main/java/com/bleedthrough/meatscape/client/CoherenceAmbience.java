@@ -17,6 +17,7 @@ import net.minecraftforge.client.event.ViewportEvent;
 @Mod.EventBusSubscriber(modid = Meatscape.MOD_ID, value = Dist.CLIENT)
 public final class CoherenceAmbience {
     private CoherenceAmbience() { }
+    private static long nextPolarSound;
 
     @SubscribeEvent
     public static void clientTick(TickEvent.ClientTickEvent event) {
@@ -39,8 +40,16 @@ public final class CoherenceAmbience {
         }
         if (time % 240 == 0 && tier.ordinal() >= CoherenceTier.ACTIVE.ordinal()) {
             minecraft.level.playLocalSound(minecraft.player.getX(), minecraft.player.getY(), minecraft.player.getZ(),
-                    tier == CoherenceTier.SATURATED ? SoundEvents.WARDEN_HEARTBEAT : SoundEvents.SCULK_CLICKING,
+                    tier == CoherenceTier.SATURATED ? com.bleedthrough.meatscape.core.registry.MeatscapeSounds.HEARTBEAT.get() : SoundEvents.SCULK_CLICKING,
                     SoundSource.AMBIENT, 0.35F, 0.65F + minecraft.level.random.nextFloat() * 0.15F, false);
+        }
+        // Polar silence: long, sparse low drone while inside tagged White Sanctuary biomes.
+        if (time >= nextPolarSound && minecraft.level.getBiome(minecraft.player.blockPosition()).is(
+                com.bleedthrough.meatscape.coherence.thermal.ThermalRules.WHITE_SANCTUARY)) {
+            minecraft.level.playLocalSound(minecraft.player.getX(), minecraft.player.getY(), minecraft.player.getZ(),
+                    com.bleedthrough.meatscape.core.registry.MeatscapeSounds.POLAR_SILENCE.get(),
+                    SoundSource.AMBIENT, 0.45F, 1.0F, false);
+            nextPolarSound = time + 500 + minecraft.level.random.nextInt(400);
         }
     }
 

@@ -5,6 +5,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -24,6 +25,11 @@ public final class MeatscapeItems {
     public static final RegistryObject<Item> LIVING_POULTICE = ITEMS.register("living_poultice", () -> new Item(
             new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationMod(0.2F).alwaysEat()
                     .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 160, 1), 1.0F).build())));
+
+    public static final RegistryObject<Item> MAW_GRAZER_SPAWN_EGG = ITEMS.register("maw_grazer_spawn_egg",
+            () -> new ForgeSpawnEggItem(MeatscapeEntities.MAW_GRAZER, 0x76423C, 0x5A2A6E, new Item.Properties()));
+    public static final RegistryObject<Item> IMMUNE_ORGANISM_SPAWN_EGG = ITEMS.register("immune_organism_spawn_egg",
+            () -> new ForgeSpawnEggItem(MeatscapeEntities.IMMUNE_ORGANISM, 0xD0BEA6, 0x6E2A96, new Item.Properties()));
 
     private MeatscapeItems() { }
 

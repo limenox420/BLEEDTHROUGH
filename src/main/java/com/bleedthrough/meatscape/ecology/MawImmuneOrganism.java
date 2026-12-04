@@ -38,6 +38,16 @@ public final class MawImmuneOrganism extends PathfinderMob {
                         && distanceToSqr(player) < 144));
     }
 
+    @Override protected net.minecraft.sounds.SoundEvent getAmbientSound() {
+        return com.bleedthrough.meatscape.core.registry.MeatscapeSounds.IMMUNE_AMBIENT.get();
+    }
+    @Override protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+        return com.bleedthrough.meatscape.core.registry.MeatscapeSounds.IMMUNE_HURT.get();
+    }
+    @Override protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return com.bleedthrough.meatscape.core.registry.MeatscapeSounds.IMMUNE_DEATH.get();
+    }
+
     @Override public void aiStep() {
         if (!level().isClientSide && !immuneResponseActive()) {
             setTarget(null);

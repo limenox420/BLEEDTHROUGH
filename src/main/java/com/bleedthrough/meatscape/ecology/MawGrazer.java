@@ -51,6 +51,15 @@ public final class MawGrazer extends Animal {
     }
 
     @Override public boolean isFood(net.minecraft.world.item.ItemStack stack) { return stack.is(MeatscapeItems.COLLAGEN.get()); }
+    @Override protected net.minecraft.sounds.SoundEvent getAmbientSound() {
+        return com.bleedthrough.meatscape.core.registry.MeatscapeSounds.GRAZER_AMBIENT.get();
+    }
+    @Override protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+        return com.bleedthrough.meatscape.core.registry.MeatscapeSounds.GRAZER_HURT.get();
+    }
+    @Override protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return com.bleedthrough.meatscape.core.registry.MeatscapeSounds.GRAZER_DEATH.get();
+    }
     @Override @Nullable public MawGrazer getBreedOffspring(net.minecraft.server.level.ServerLevel level, net.minecraft.world.entity.AgeableMob mate) {
         return (MawGrazer) getType().create(level);
     }

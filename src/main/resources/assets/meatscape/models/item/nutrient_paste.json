@@ -1,1 +1,6 @@
-{ "parent": "minecraft:item/generated", "textures": { "layer0": "minecraft:item/magma_cream" } }
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "meatscape:item/nutrient_paste"
+  }
+}

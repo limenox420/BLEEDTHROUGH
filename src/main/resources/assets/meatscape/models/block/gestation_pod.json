@@ -1,1 +1,6 @@
-{"parent":"minecraft:block/cube_all","textures":{"all":"minecraft:block/shroomlight"}}
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "meatscape:block/gestation_pod"
+  }
+}

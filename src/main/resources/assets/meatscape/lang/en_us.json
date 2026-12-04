@@ -73,5 +73,21 @@
   "advancement.meatscape.research.severance.description": "Study a Rift, cauterization, and White Sanctuary.",
   "advancement.meatscape.research.symbiosis.title": "Symbiosis Research",
   "advancement.meatscape.research.symbiosis.description": "Study a Rift and operate biological industry.",
-  "itemGroup.meatscape.main": "Meatscape"
+  "item.meatscape.maw_grazer_spawn_egg": "Abyssal Grazer Spawn Egg",
+  "item.meatscape.immune_organism_spawn_egg": "Immune Organism Spawn Egg",
+  "itemGroup.meatscape.tissue": "Meatscape: Tissue",
+  "itemGroup.meatscape.bioindustry": "Meatscape: Bioindustry",
+  "itemGroup.meatscape.anomaly": "Meatscape: Anomalies",
+  "itemGroup.meatscape.materials": "Meatscape: Materials",
+  "subtitles.meatscape.block.heartbeat": "Heart pump beats",
+  "subtitles.meatscape.block.membrane_feed": "Membrane feeds",
+  "subtitles.meatscape.block.flesh_break": "Tissue tears",
+  "subtitles.meatscape.block.flesh_step": "Flesh squelches",
+  "subtitles.meatscape.block.flesh_place": "Tissue adheres",
+  "subtitles.meatscape.entity.grazer.ambient": "Abyssal Grazer breathes",
+  "subtitles.meatscape.entity.grazer.hurt": "Abyssal Grazer wails",
+  "subtitles.meatscape.entity.grazer.death": "Abyssal Grazer dies",
+  "subtitles.meatscape.entity.immune.ambient": "Immune Organism clicks",
+  "subtitles.meatscape.entity.immune.hurt": "Immune Organism cracks",
+  "subtitles.meatscape.entity.immune.death": "Immune Organism collapses"
 }

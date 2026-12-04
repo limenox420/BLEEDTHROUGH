@@ -1,3 +1,6 @@
 {
-  "parent": "meatscape:block/changed_stone"
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "meatscape:block/regenerative_membrane_wounded"
+  }
 }

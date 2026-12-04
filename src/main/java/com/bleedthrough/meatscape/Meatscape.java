@@ -28,6 +28,7 @@ public final class Meatscape {
         MeatscapeEffects.register(context.getModEventBus());
         MeatscapeEntities.register(context.getModEventBus());
         com.bleedthrough.meatscape.core.registry.MeatscapeFeatures.register(context.getModEventBus());
+        com.bleedthrough.meatscape.core.registry.MeatscapeSounds.register(context.getModEventBus());
         context.registerConfig(ModConfig.Type.COMMON, MeatscapeConfig.SPEC);
         MeatscapeNetwork.register();
         LOGGER.info("Initializing Meatscape core");

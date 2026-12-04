@@ -58,6 +58,8 @@ public final class RegenerativeMembraneBlock extends BaseEntityBlock {
             }
             if (!player.getAbilities().instabuild) held.shrink(1);
             if (player instanceof ServerPlayer serverPlayer) serverPlayer.swing(hand, true);
+            level.playSound(null, pos, com.bleedthrough.meatscape.core.registry.MeatscapeSounds.MEMBRANE_FEED.get(),
+                    net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
             player.displayClientMessage(Component.translatable("message.meatscape.membrane_fed", membrane.nutrition()), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

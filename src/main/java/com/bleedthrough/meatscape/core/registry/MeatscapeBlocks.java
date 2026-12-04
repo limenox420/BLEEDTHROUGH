@@ -28,19 +28,20 @@ import net.minecraftforge.registries.RegistryObject;
 public final class MeatscapeBlocks {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Meatscape.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Meatscape.MOD_ID);
+    private static final java.util.Map<String, RegistryObject<Item>> BLOCK_ITEMS = new java.util.LinkedHashMap<>();
 
     public static final RegistryObject<Block> BASE_ANCHOR = block("base_anchor", () -> new Block(
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(8.0F, 1200.0F)));
     public static final RegistryObject<Block> CHANGED_STONE = block("changed_stone", () -> new Block(
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(1.5F, 6.0F)));
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).sound(MeatscapeSoundTypes.FLESH).strength(1.5F, 6.0F)));
     public static final RegistryObject<Block> CHARRED_SCAR = block("charred_scar", () -> simple(MapColor.COLOR_BLACK, 1.5F));
     public static final RegistryObject<Block> DERMAL_FILM = block("dermal_film", () -> new Block(
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(0.15F).noCollission()));
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).sound(MeatscapeSoundTypes.FLESH).strength(0.15F).noCollission()));
     public static final RegistryObject<Block> DERMAL_SOIL = block("dermal_soil", () -> simple(MapColor.COLOR_PINK, 0.7F));
     public static final RegistryObject<Block> OSSIFIED_STONE = block("ossified_stone", () -> simple(MapColor.QUARTZ, 2.0F));
     public static final RegistryObject<Block> VASCULAR_MAT = block("vascular_mat", () -> simple(MapColor.COLOR_RED, 0.5F));
     public static final RegistryObject<Block> NUTRIENT_MOUND = block("nutrient_mound", () -> new NutrientMoundBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.8F)));
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).sound(MeatscapeSoundTypes.FLESH).strength(0.8F)));
     public static final RegistryObject<Block> DERMAL_PANEL = block("dermal_panel", () -> simple(MapColor.COLOR_PINK, 1.2F));
     public static final RegistryObject<Block> GESTATION_POD = block("gestation_pod", () -> simple(MapColor.COLOR_PURPLE, 1.0F));
     public static final RegistryObject<Block> RIFT_CORE = block("rift_core", () -> new RiftCoreBlock(
@@ -49,10 +50,10 @@ public final class MeatscapeBlocks {
     public static final RegistryObject<Block> HEART_PUMP = block("heart_pump", () -> new HeartPumpBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.0F).lightLevel(state -> 3)));
     public static final RegistryObject<Block> ARTERY = block("artery", () -> new ArteryBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(1.0F)));
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).sound(MeatscapeSoundTypes.FLESH).strength(1.0F)));
     public static final RegistryObject<Block> HEMATIC_ACTUATOR = block("hematic_actuator", () -> new HematicActuatorBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(2.0F).lightLevel(state -> state.getValue(HematicActuatorBlock.POWERED) ? 7 : 0)));
-    public static final RegistryObject<Block> ENZYME_VAT = block("enzyme_vat", () -> new EnzymeVatBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.0F)));
+    public static final RegistryObject<Block> ENZYME_VAT = block("enzyme_vat", () -> new EnzymeVatBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).sound(MeatscapeSoundTypes.FLESH).strength(2.0F)));
     public static final RegistryObject<Block> NEURAL_SENSOR = block("neural_sensor", () -> new NeuralBlock(
             NeuralBlock.Role.SENSOR, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(2.0F)));
     public static final RegistryObject<Block> NEURAL_FIBER = block("neural_fiber", () -> new NeuralBlock(
@@ -61,7 +62,7 @@ public final class MeatscapeBlocks {
             NeuralBlock.Role.ACTUATOR, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(2.0F)
                     .lightLevel(state -> state.getValue(NeuralBlock.POWER) > 0 ? 7 : 0)));
     public static final RegistryObject<Block> REGENERATIVE_MEMBRANE = block("regenerative_membrane", () ->
-            new RegenerativeMembraneBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK)
+            new RegenerativeMembraneBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).sound(MeatscapeSoundTypes.FLESH)
                     .strength(2.5F, 6.0F)));
     public static final RegistryObject<Block> MAW_GATEWAY = block("maw_gateway", () -> new MawGatewayBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(8.0F, 1200.0F).lightLevel(state -> 5)));
@@ -74,6 +75,11 @@ public final class MeatscapeBlocks {
 
     public static final java.util.Collection<RegistryObject<Item>> ITEM_ENTRIES = ITEMS.getEntries();
 
+    /** Resolve a BlockItem registered by {@link #block(String, java.util.function.Supplier)} by its block id. */
+    public static RegistryObject<Item> itemOf(String blockId) {
+        return BLOCK_ITEMS.get(blockId);
+    }
+
     private MeatscapeBlocks() { }
 
     public static void register(IEventBus bus) {
@@ -83,11 +89,11 @@ public final class MeatscapeBlocks {
 
     private static RegistryObject<Block> block(String name, Supplier<Block> supplier) {
         RegistryObject<Block> block = BLOCKS.register(name, supplier);
-        ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        BLOCK_ITEMS.put(name, ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties())));
         return block;
     }
 
     private static Block simple(MapColor color, float strength) {
-        return new Block(BlockBehaviour.Properties.of().mapColor(color).strength(strength));
+        return new Block(BlockBehaviour.Properties.of().mapColor(color).sound(MeatscapeSoundTypes.FLESH).strength(strength));
     }
 }

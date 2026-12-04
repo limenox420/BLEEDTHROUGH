@@ -1,1 +1,6 @@
-{"parent":"minecraft:block/cube_all","textures":{"all":"minecraft:block/soul_sand"}}
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "meatscape:block/enzyme_vat"
+  }
+}

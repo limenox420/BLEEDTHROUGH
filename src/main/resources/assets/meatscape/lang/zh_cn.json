@@ -73,5 +73,21 @@
   "advancement.meatscape.research.severance.description": "研究裂隙、烧灼与白色圣域。",
   "advancement.meatscape.research.symbiosis.title": "共生研究",
   "advancement.meatscape.research.symbiosis.description": "研究裂隙并操作生物工业。",
-  "itemGroup.meatscape.main": "血肉视界"
+  "item.meatscape.maw_grazer_spawn_egg": "深渊牧食者刷怪蛋",
+  "item.meatscape.immune_organism_spawn_egg": "免疫生物刷怪蛋",
+  "itemGroup.meatscape.tissue": "血肉视界·组织",
+  "itemGroup.meatscape.bioindustry": "血肉视界·生物工业",
+  "itemGroup.meatscape.anomaly": "血肉视界·异常",
+  "itemGroup.meatscape.materials": "血肉视界·材料",
+  "subtitles.meatscape.block.heartbeat": "心脏泵搏动",
+  "subtitles.meatscape.block.membrane_feed": "膜墙进食",
+  "subtitles.meatscape.block.flesh_break": "组织撕裂",
+  "subtitles.meatscape.block.flesh_step": "血肉挤压",
+  "subtitles.meatscape.block.flesh_place": "组织黏合",
+  "subtitles.meatscape.entity.grazer.ambient": "深渊牧食者喘息",
+  "subtitles.meatscape.entity.grazer.hurt": "深渊牧食者哀鸣",
+  "subtitles.meatscape.entity.grazer.death": "深渊牧食者倒下",
+  "subtitles.meatscape.entity.immune.ambient": "免疫生物咔哒",
+  "subtitles.meatscape.entity.immune.hurt": "免疫生物碎裂",
+  "subtitles.meatscape.entity.immune.death": "免疫生物崩解"
 }

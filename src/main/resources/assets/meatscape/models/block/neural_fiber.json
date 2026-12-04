@@ -1,1 +1,6 @@
-{"parent":"minecraft:block/cube_all","textures":{"all":"minecraft:block/purple_concrete"}}
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "meatscape:block/neural_fiber"
+  }
+}

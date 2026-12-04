@@ -1,0 +1,49 @@
+{
+  "block.heartbeat": {
+    "subtitle": "subtitles.meatscape.block.heartbeat",
+    "sounds": [{"name": "meatscape:block/heartbeat"}]
+  },
+  "block.membrane_feed": {
+    "subtitle": "subtitles.meatscape.block.membrane_feed",
+    "sounds": [{"name": "meatscape:block/membrane_feed"}]
+  },
+  "block.flesh_break": {
+    "subtitle": "subtitles.meatscape.block.flesh_break",
+    "sounds": [{"name": "meatscape:block/flesh_break"}]
+  },
+  "block.flesh_step": {
+    "subtitle": "subtitles.meatscape.block.flesh_step",
+    "sounds": [{"name": "meatscape:block/flesh_step"}]
+  },
+  "block.flesh_place": {
+    "subtitle": "subtitles.meatscape.block.flesh_place",
+    "sounds": [{"name": "meatscape:block/flesh_place"}]
+  },
+  "entity.grazer.ambient": {
+    "subtitle": "subtitles.meatscape.entity.grazer.ambient",
+    "sounds": [{"name": "meatscape:entity/grazer/breathing", "stream": false}]
+  },
+  "entity.grazer.hurt": {
+    "subtitle": "subtitles.meatscape.entity.grazer.hurt",
+    "sounds": [{"name": "meatscape:entity/grazer/hurt"}]
+  },
+  "entity.grazer.death": {
+    "subtitle": "subtitles.meatscape.entity.grazer.death",
+    "sounds": [{"name": "meatscape:entity/grazer/death"}]
+  },
+  "entity.immune.ambient": {
+    "subtitle": "subtitles.meatscape.entity.immune.ambient",
+    "sounds": [{"name": "meatscape:entity/immune/clicks"}]
+  },
+  "entity.immune.hurt": {
+    "subtitle": "subtitles.meatscape.entity.immune.hurt",
+    "sounds": [{"name": "meatscape:entity/immune/hurt"}]
+  },
+  "entity.immune.death": {
+    "subtitle": "subtitles.meatscape.entity.immune.death",
+    "sounds": [{"name": "meatscape:entity/immune/death"}]
+  },
+  "ambient.polar_silence": {
+    "sounds": [{"name": "meatscape:ambient/polar_silence", "stream": true}]
+  }
+}

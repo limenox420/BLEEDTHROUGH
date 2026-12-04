@@ -1,1 +1,6 @@
-{"parent":"minecraft:block/carpet","textures":{"wool":"minecraft:block/red_wool"}}
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "meatscape:block/dermal_film"
+  }
+}
